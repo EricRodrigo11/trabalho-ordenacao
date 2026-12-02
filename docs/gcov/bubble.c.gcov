@@ -1,0 +1,34 @@
+        -:    0:Source:src/basicos/bubble.c
+        -:    1:/*
+        -:    2:    Aluno(a): [COLOQUE SEU NOME]
+        -:    3:    Disciplina: [NOME DA DISCIPLINA]
+        -:    4:    Professor(a): [NOME DO PROFESSOR]
+        -:    5:    Algoritmo: BUBBLE SORT
+        -:    6:*/
+        -:    7:
+        -:    8:#include "../algoritmos.h"
+        -:    9:
+        -:   10:/* Compara elementos vizinhos e troca quando estao fora de ordem.
+        -:   11:   Melhor caso O(n), pior caso O(n^2). */
+       14:   12:void bubbleSort(int v[], int n, Metricas *m) {
+    20357:   13:    for (int i = 0; i < n - 1; i++) {
+    20350:   14:        int trocou = 0;
+        -:   15:
+        -:   16:        /* o final do vetor ja esta ordenado */
+100049070:   17:        for (int j = 0; j < n - 1 - i; j++) {
+100028720:   18:            m->comparacoes++;
+100028720:   19:            if (v[j] > v[j + 1]) {
+ 75070914:   20:                int aux = v[j];
+ 75070914:   21:                v[j] = v[j + 1];
+ 75070914:   22:                v[j + 1] = aux;
+ 75070914:   23:                m->trocas++;
+ 75070914:   24:                trocou = 1;
+        -:   25:            }
+        -:   26:        }
+        -:   27:
+        -:   28:        /* se nao trocou nada, pode parar */
+    20350:   29:        if (trocou == 0) {
+        7:   30:            break;
+        -:   31:        }
+        -:   32:    }
+       14:   33:}

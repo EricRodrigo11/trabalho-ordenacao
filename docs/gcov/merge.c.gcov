@@ -1,0 +1,69 @@
+        -:    0:Source:src/avancados/merge.c
+        -:    1:/*
+        -:    2:    Aluno(a): [COLOQUE SEU NOME]
+        -:    3:    Disciplina: [NOME DA DISCIPLINA]
+        -:    4:    Professor(a): [NOME DO PROFESSOR]
+        -:    5:    Algoritmo: MERGE SORT
+        -:    6:*/
+        -:    7:
+        -:    8:#include <stdio.h>
+        -:    9:#include <stdlib.h>
+        -:   10:#include "../algoritmos.h"
+        -:   11:
+        -:   12:/* Junta as duas metades ja ordenadas usando o vetor auxiliar.
+        -:   13:   As trocas contam as copias de volta para o vetor. */
+    20995:   14:static void intercalar(int v[], int aux[], int ini, int meio, int fim, Metricas *m) {
+    20995:   15:    int i = ini;
+    20995:   16:    int j = meio + 1;
+    20995:   17:    int k = ini;
+        -:   18:
+   210962:   19:    while (i <= meio && j <= fim) {
+   189967:   20:        m->comparacoes++;
+   189967:   21:        if (v[i] <= v[j]) {   /* "<=" mantem a ordem dos iguais */
+    64356:   22:            aux[k++] = v[i++];
+        -:   23:        } else {
+   125611:   24:            aux[k++] = v[j++];
+        -:   25:        }
+        -:   26:    }
+        -:   27:
+        -:   28:    /* copia o que sobrou */
+    98717:   29:    while (i <= meio) {
+    77722:   30:        aux[k++] = v[i++];
+        -:   31:    }
+    28262:   32:    while (j <= fim) {
+     7267:   33:        aux[k++] = v[j++];
+        -:   34:    }
+        -:   35:
+   295951:   36:    for (k = ini; k <= fim; k++) {
+   274956:   37:        v[k] = aux[k];
+   274956:   38:        m->trocas++;
+        -:   39:    }
+    20995:   40:}
+        -:   41:
+        -:   42:/* Divide o vetor ao meio, ordena cada parte e junta. */
+    41999:   43:static void merge_recursivo(int v[], int aux[], int ini, int fim, Metricas *m) {
+    41999:   44:    if (ini >= fim) {
+    21004:   45:        return;
+        -:   46:    }
+        -:   47:
+    20995:   48:    int meio = (ini + fim) / 2;
+    20995:   49:    merge_recursivo(v, aux, ini, meio, m);
+    20995:   50:    merge_recursivo(v, aux, meio + 1, fim, m);
+    20995:   51:    intercalar(v, aux, ini, meio, fim, m);
+        -:   52:}
+        -:   53:
+        -:   54:/* O(n log n) em todos os casos. Usa um vetor auxiliar do mesmo tamanho. */
+       12:   55:void mergeSort(int v[], int n, Metricas *m) {
+       12:   56:    if (n < 2) {
+        3:   57:        return;
+        -:   58:    }
+        -:   59:
+        9:   60:    int *aux = malloc((size_t)n * sizeof(int));
+        9:   61:    if (aux == NULL) {
+    #####:   62:        fprintf(stderr, "mergeSort: memoria insuficiente, vetor nao foi ordenado\n");
+    #####:   63:        return;
+        -:   64:    }
+        -:   65:
+        9:   66:    merge_recursivo(v, aux, 0, n - 1, m);
+        9:   67:    free(aux);
+        -:   68:}

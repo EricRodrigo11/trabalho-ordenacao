@@ -1,0 +1,90 @@
+Checking src\avancados\heap.c ...
+1/9 files checked 5% done
+Checking src\avancados\merge.c ...
+src\avancados\merge.c:0:0: information: Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches. [normalCheckLevelMaxBranches]
+
+^
+2/9 files checked 12% done
+Checking src\avancados\quick.c ...
+src\avancados\quick.c:0:0: information: Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches. [normalCheckLevelMaxBranches]
+
+^
+3/9 files checked 18% done
+Checking src\basicos\bubble.c ...
+4/9 files checked 22% done
+Checking src\basicos\insertion.c ...
+5/9 files checked 25% done
+Checking src\basicos\selection.c ...
+6/9 files checked 29% done
+Checking src\bench.c ...
+src\bench.c:0:0: information: Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches. [normalCheckLevelMaxBranches]
+
+^
+7/9 files checked 48% done
+Checking src\main.c ...
+src\main.c:0:0: information: Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches. [normalCheckLevelMaxBranches]
+
+^
+8/9 files checked 79% done
+Checking tests\test_basic.c ...
+tests\test_basic.c:0:0: information: Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches. [normalCheckLevelMaxBranches]
+
+^
+9/9 files checked 100% done
+src\bench.c:41:6: style: The function 'gerar_entrada' should have static linkage since it is not used outside of its translation unit. [staticFunction]
+void gerar_entrada(int v[], int n, int tipo) {
+     ^
+src\main.c:50:6: style: The function 'imprimir' should have static linkage since it is not used outside of its translation unit. [staticFunction]
+void imprimir(const int v[], int n) {
+     ^
+src\main.c:65:6: style: The function 'cabecalho' should have static linkage since it is not used outside of its translation unit. [staticFunction]
+void cabecalho(void) {
+     ^
+src\main.c:71:6: style: The function 'executar' should have static linkage since it is not used outside of its translation unit. [staticFunction]
+void executar(int alg, const int original[], int copia[], int n) {
+     ^
+src\main.c:97:5: style: The function 'buscar_algoritmo' should have static linkage since it is not used outside of its translation unit. [staticFunction]
+int buscar_algoritmo(const char *nome) {
+    ^
+src\main.c:106:6: style: The function 'uso' should have static linkage since it is not used outside of its translation unit. [staticFunction]
+void uso(void) {
+     ^
+src\main.c:112:5: style: The function 'modo_terminal' should have static linkage since it is not used outside of its translation unit. [staticFunction]
+int modo_terminal(int argc, char *argv[]) {
+    ^
+src\main.c:159:6: style: The function 'limpar_buffer' should have static linkage since it is not used outside of its translation unit. [staticFunction]
+void limpar_buffer(void) {
+     ^
+src\main.c:167:5: style: The function 'ler_inteiro' should have static linkage since it is not used outside of its translation unit. [staticFunction]
+int ler_inteiro(void) {
+    ^
+src\main.c:181:5: style: The function 'ler_quantidade' should have static linkage since it is not used outside of its translation unit. [staticFunction]
+int ler_quantidade(void) {
+    ^
+src\main.c:193:6: style: The function 'mostrar_resultados' should have static linkage since it is not used outside of its translation unit. [staticFunction]
+void mostrar_resultados(const int original[], int copia[], int n) {
+     ^
+src\main.c:206:6: style: The function 'menu' should have static linkage since it is not used outside of its translation unit. [staticFunction]
+void menu(void) {
+     ^
+tests\test_basic.c:40:6: style: The function 'conferir' should have static linkage since it is not used outside of its translation unit. [staticFunction]
+void conferir(int ok, const char *algoritmo, const char *caso) {
+     ^
+tests\test_basic.c:51:5: style: The function 'comparar' should have static linkage since it is not used outside of its translation unit. [staticFunction]
+int comparar(const void *a, const void *b) {
+    ^
+tests\test_basic.c:66:6: style: The function 'gerar' should have static linkage since it is not used outside of its translation unit. [staticFunction]
+void gerar(int n, int tipo) {
+     ^
+tests\test_basic.c:83:6: style: The function 'testar' should have static linkage since it is not used outside of its translation unit. [staticFunction]
+void testar(int alg, int n, const char *caso) {
+     ^
+tests\test_basic.c:102:6: style: The function 'testar_algoritmo' should have static linkage since it is not used outside of its translation unit. [staticFunction]
+void testar_algoritmo(int alg) {
+     ^
+tests\test_basic.c:141:10: style: The function 'medir' should have static linkage since it is not used outside of its translation unit. [staticFunction]
+Metricas medir(int alg, int tipo, int n) {
+         ^
+tests\test_basic.c:153:6: style: The function 'testar_metricas' should have static linkage since it is not used outside of its translation unit. [staticFunction]
+void testar_metricas(void) {
+     ^
