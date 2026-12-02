@@ -1,0 +1,58 @@
+
+name: Validacao em Linux
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/validacao-linux.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validacao:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+
+    steps:
+      - name: Obter arquivos do repositorio
+        uses: actions/checkout@v6
+
+      - name: Instalar ferramentas
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential binutils cppcheck
+
+      - name: Limpar arquivos temporarios
+        run: make clean
+
+      - name: Compilar projeto
+        run: make all
+
+      - name: Executar testes automatizados
+        run: make test
+
+      - name: Verificar cobertura com gcov
+        run: make coverage
+
+      - name: Executar profiling com gprof
+        run: make profile
+
+      - name: Executar analise estatica
+        run: make cppcheck
+
+      - name: Executar benchmark completo
+        run: make bench
+
+      - name: Salvar evidencias da validacao
+        uses: actions/upload-artifact@v6
+        with:
+          name: evidencias-linux
+          path: |
+            docs/resultados.csv
+            docs/gcov/
+            docs/perfil_bruto.txt
+            docs/cppcheck_bruto.txt
+          retention-days: 30
