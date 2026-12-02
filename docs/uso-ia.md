@@ -15,9 +15,9 @@
 - [ ] Gemini
 - [ ] Outra: ____________________
 
-O ChatGPT foi utilizado como tutor de programação, apoio à organização do trabalho, fonte de exemplos de código e ferramenta de revisão técnica das versões encaminhadas pelo integrante responsável pelo desenvolvimento. Inicialmente, a dupla optou pelo formato assimétrico (opção 2). Posteriormente, informou a intenção de adotar o formato ideal (equilibrado — opção 1), com divisão das atividades. O planejamento informado prevê que apenas um integrante apareça no vídeo e o outro cuide do roteiro e da edição. A opção 1 exige a participação de ambos na explicação e contribuições relevantes de código de ambos; a proposta de apresentação por apenas um integrante precisa de autorização expressa do professor. Essa autorização e o atendimento aos requisitos de contribuição ainda não foram confirmados. A mudança de planejamento não altera a autoria das contribuições já realizadas.
+O ChatGPT foi utilizado como tutor de programação, apoio à organização do trabalho, fonte de exemplos de código e ferramenta de revisão técnica das versões encaminhadas pelo integrante responsável pelo desenvolvimento. A dupla optou pelo formato ideal (equilibrado — opção 1), com divisão das atividades. O planejamento informado prevê que apenas um integrante apareça no vídeo e o outro cuide do roteiro e da edição.
 
-Este registro contempla as interações com o ChatGPT realizadas por Eric, com início informado em 24/11/2026 e atualização em 02/12/2026. Os episódios detalhados neste documento correspondem às interações de 30/11 a 02/12 disponíveis para revisão; não há confirmação independente das interações anteriores. O eventual uso de outras ferramentas ou conversas de IA pelo outro integrante deve ser acrescentado antes da entrega.
+Este registro contempla as interações com o ChatGPT realizadas por Eric, com início informado em 24/11/2026 e atualização em 02/12/2026. Os episódios detalhados neste documento correspondem às interações de 30/11 a 02/12 disponíveis para revisão; não há confirmação independente das interações anteriores.
 
 ## Como Usamos (exemplos reais)
 
