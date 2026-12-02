@@ -226,6 +226,9 @@ Os resultados demonstram a vantagem dos algoritmos avançados para grandes volum
 - [Relatório de análise estática](docs/cppcheck.md)
 - [Resultado bruto do cppcheck](docs/cppcheck_bruto.txt)
 - [Documentação do uso de IA](docs/uso-ia.md)
+- [Validação em Linux](docs/validacao-linux.md)
+- [Evidências experimentais do Linux](docs/linux/)
+- [GitHub Actions](https://github.com/EricRodrigo11/trabalho-ordenacao/actions)
 
 ## 11. Observações e limitações
 
@@ -237,7 +240,17 @@ No Windows, o gprof apresentou problemas inicialmente. A compilação com `-no-p
 
 A análise estática não identificou erros, mas apresentou recomendações de estilo e limitações na análise de ramificações, documentadas no relatório correspondente.
 
-A validação final da versão atual em Linux permanece pendente.
+A validação em Linux foi concluída com sucesso no Ubuntu 24.04,
+utilizando o GitHub Actions. Todas as etapas de compilação, testes
+automatizados, cobertura, profiling, análise estática e benchmark
+foram executadas sem falhas de execução.
+
+A cobertura dos algoritmos foi de 98.48% nos dois ambientes.
+
+As evidências experimentais do Windows e do Linux foram
+preservadas separadamente na pasta docs.
+
+Consulte o [Relatório de validação em Linux](docs/validacao-linux.md).
 
 ## 12. Organização da dupla
 
