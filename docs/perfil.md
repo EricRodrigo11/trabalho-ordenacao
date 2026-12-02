@@ -64,6 +64,10 @@ O intervalo amostral é 0.01 s (10 ms). Os avançados executaram em poucos milis
 
 O relatório atribui 278450 chamadas a `selectionSort`, 59999 a `heapSort` e 15057 a `mergeSort`. Esses números não correspondem às chamadas externas dessas funções no programa principal, que invoca cada algoritmo uma vez neste experimento. Funções auxiliares recursivas também não aparecem separadamente no perfil. Portanto, os contadores de chamadas, o grafo de chamadas e os valores de tempo por chamada não são confiáveis para conclusões quantitativas. Pode haver atribuição inadequada de símbolos no ambiente Windows; a causa não foi confirmada.
 
-A análise do tempo amostrado deve ser tratada como indicativa, não como validação integral do profiler. Recomenda-se validar `make profile` em Linux, ambiente obrigatório da especificação, e comparar os relatórios antes da entrega. Não foram fabricados dados nem substituídas as medições do usuário.
+A análise do tempo amostrado deve ser tratada como indicativa, não como validação integral do profiler. A validação de `make profile` em Linux foi realizada em 02/12/2026, com resultados apresentados na seção 5. Não foram fabricados dados nem substituídas as medições do usuário.
 
 **Fontes:** [perfil_bruto.txt](perfil_bruto.txt), capturas do terminal, `src/main.c`, Makefile da V3 e [Especificação do trabalho prático](https://lambdageo-edu.github.io/book-estrutura-de-dados/laboratorios/02_trabalho_pratico_ordenacao/), seções 5.3 e 7.2. Redação com apoio de IA, a revisar pela dupla.
+
+## 5. Validação complementar — Linux
+
+O [gprof do Linux](linux/perfil_bruto.txt) registrou 1.07 s amostrado (intervalo 0.01 s), Bubble 49.53%, Selection 28.97%, Insertion 20.56% e `descer` 0.93%. Cada função pública recebeu uma chamada; o grafo distingue as funções recursivas. Os três básicos somam 99.06% dos percentuais exibidos. Os tempos nulos por amostragem não são tempos reais nulos. O relatório Linux é a referência preferencial para as chamadas e o grafo. A correção do Makefile também foi validada em Windows com relatório alternativo. Consulte [validação complementar](validacao-linux.md).

@@ -1,0 +1,33 @@
+        -:    0:Source:src/basicos/selection.c
+        -:    1:/*
+        -:    2:    Aluno(a): [COLOQUE SEU NOME]
+        -:    3:    Disciplina: [NOME DA DISCIPLINA]
+        -:    4:    Professor(a): [NOME DO PROFESSOR]
+        -:    5:    Algoritmo: SELECTION SORT
+        -:    6:*/
+        -:    7:
+        -:    8:#include "../algoritmos.h"
+        -:    9:
+        -:   10:/* Procura o menor elemento e coloca na posicao certa.
+        -:   11:   O(n^2) em todos os casos, mas faz poucas trocas. */
+       13:   12:void selectionSort(int v[], int n, Metricas *m) {
+    21017:   13:    for (int i = 0; i < n - 1; i++) {
+    21004:   14:        int pos_menor = i;
+        -:   15:
+        -:   16:        /* procura o menor no resto do vetor */
+100110551:   17:        for (int j = i + 1; j < n; j++) {
+100089547:   18:            m->comparacoes++;
+100089547:   19:            if (v[j] < v[pos_menor]) {
+ 25079167:   20:                pos_menor = j;
+        -:   21:            }
+        -:   22:        }
+        -:   23:
+        -:   24:        /* troca so se precisar */
+    21004:   25:        if (pos_menor != i) {
+    15438:   26:            int aux = v[i];
+    15438:   27:            v[i] = v[pos_menor];
+    15438:   28:            v[pos_menor] = aux;
+    15438:   29:            m->trocas++;
+        -:   30:        }
+        -:   31:    }
+       13:   32:}

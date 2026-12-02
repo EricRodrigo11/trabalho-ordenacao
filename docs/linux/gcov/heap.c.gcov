@@ -1,0 +1,54 @@
+        -:    0:Source:src/avancados/heap.c
+        -:    1:/*
+        -:    2:    Aluno(a): [COLOQUE SEU NOME]
+        -:    3:    Disciplina: [NOME DA DISCIPLINA]
+        -:    4:    Professor(a): [NOME DO PROFESSOR]
+        -:    5:    Algoritmo: HEAP SORT
+        -:    6:*/
+        -:    7:
+        -:    8:#include "../algoritmos.h"
+        -:    9:
+        -:   10:/* Verifica os filhos do elemento e troca de posicao
+        -:   11:   quando encontra um valor maior. */
+   256775:   12:static void descer(int v[], int n, int i, Metricas *m) {
+   256775:   13:    int maior = i;
+   256775:   14:    int esq = 2 * i + 1;
+   256775:   15:    int dir = 2 * i + 2;
+        -:   16:
+   256775:   17:    if (esq < n) {
+   236130:   18:        m->comparacoes++;
+   236130:   19:        if (v[esq] > v[maior]) {
+   218530:   20:            maior = esq;
+        -:   21:        }
+        -:   22:    }
+   256775:   23:    if (dir < n) {
+   236038:   24:        m->comparacoes++;
+   236038:   25:        if (v[dir] > v[maior]) {
+   107412:   26:            maior = dir;
+        -:   27:        }
+        -:   28:    }
+        -:   29:
+   256775:   30:    if (maior != i) {
+   225278:   31:        int aux = v[i];
+   225278:   32:        v[i] = v[maior];
+   225278:   33:        v[maior] = aux;
+   225278:   34:        m->trocas++;
+   225278:   35:        descer(v, n, maior, m);
+        -:   36:    }
+   256775:   37:}
+        -:   38:
+        -:   39:/* Monta o heap e vai levando o maior elemento para o final do vetor.
+        -:   40:   O(n log n). Como descer e recursiva, usa O(log n) de pilha. */
+       12:   41:void heapSort(int v[], int n, Metricas *m) {
+    10514:   42:    for (int i = n / 2 - 1; i >= 0; i--) {
+    10502:   43:        descer(v, n, i, m);
+        -:   44:    }
+        -:   45:
+    21007:   46:    for (int i = n - 1; i > 0; i--) {
+    20995:   47:        int aux = v[0];
+    20995:   48:        v[0] = v[i];
+    20995:   49:        v[i] = aux;
+    20995:   50:        m->trocas++;
+    20995:   51:        descer(v, i, 0, m);
+        -:   52:    }
+       12:   53:}

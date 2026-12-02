@@ -72,3 +72,7 @@ gmon.out
 !docs/gcov/
 !docs/gcov/*.gcov
 !docs/gcov/resumo.txt
+# Preservar evidencias de cobertura do Linux
+!docs/linux/gcov/
+!docs/linux/gcov/*.gcov
+!docs/linux/gcov/resumo.txt

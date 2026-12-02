@@ -106,6 +106,21 @@ Para um crescimento quadrático ideal, o fator esperado é 5² = 25. Para n log 
 
 O Quick foi o mais rápido nos três tipos de entrada com 500000 elementos neste experimento. Não é uma garantia universal: o desempenho depende das entradas, da implementação e do ambiente. Para entradas crescentes, Bubble e Insertion são especialmente eficientes. O Merge oferece crescimento previsível e estabilidade, com memória auxiliar linear. O Heap oferece limite O(n log n) no pior caso sem vetor auxiliar linear.
 
-Os valores são médias de cinco execuções; não há tempos individuais nem desvio-padrão registrados. A semente fixa garante repetibilidade no mesmo ambiente, mas a implementação de `rand()` pode variar entre bibliotecas C. A faixa aleatória de 0 a 999 implica muitas chaves repetidas para vetores grandes. Os resultados não devem ser generalizados para qualquer distribuição. As medições deste relatório são de Windows/MSYS2; a especificação exige Linux, devendo a dupla executar e documentar a validação final nesse ambiente.
+Os valores são médias de cinco execuções; não há tempos individuais nem desvio-padrão registrados. A semente fixa garante repetibilidade no mesmo ambiente, mas a implementação de `rand()` pode variar entre bibliotecas C. A faixa aleatória de 0 a 999 implica muitas chaves repetidas para vetores grandes. Os resultados não devem ser generalizados para qualquer distribuição. As medições originais deste relatório são de Windows/MSYS2. A validação complementar em Linux foi executada em 02/12/2026, conforme seção 6.
 
 **Fontes:** [resultados.csv](resultados.csv), `src/bench.c`, os seis arquivos de implementação da V3 e [Especificação do trabalho prático](https://lambdageo-edu.github.io/book-estrutura-de-dados/laboratorios/02_trabalho_pratico_ordenacao/), seção 6.5. Relatório elaborado com apoio do ChatGPT; revisão e compreensão pela dupla pendentes.
+
+## 6. Validação complementar em Linux — 02/12/2026
+
+O GitHub Actions (Ubuntu 24.04) concluiu o benchmark. Foram conferidos 81 registros únicos e as 405 ordenações previstas.
+
+| Algoritmo | Windows (ms) | Linux (ms) | Comparações Linux | Crescimento Linux 10000 → 50000 |
+| --- | ---: | ---: | ---: | ---: |
+| Bubble | 1775.400 | 4824.385 | 1249968445 | 25.51 |
+| Selection | 1979.800 | 2730.833 | 1249975000 | 25.09 |
+| Insertion | 329.400 | 345.603 | 627363100 | 24.64 |
+| Merge | 2.800 | 2.901 | 718023 | 5.31 |
+| Quick | 2.000 | 2.027 | 918783 | 5.00 |
+| Heap | 2.800 | 3.897 | 1409243 | 5.92 |
+
+Entrada aleatória, 50000 elementos. A comparação entre ambientes não isola o efeito do sistema operacional. A diferença de `rand()` pode alterar os contadores. Consulte [CSV Linux](linux/resultados.csv) e [validação complementar](validacao-linux.md).

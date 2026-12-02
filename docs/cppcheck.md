@@ -75,6 +75,10 @@ A informação `normalCheckLevelMaxBranches` aparece em `merge.c`, `quick.c`, `b
 
 ## 4. Conclusão
 
-O relatório não apresenta erros nem warnings, mas contém sugestões de qualidade e limitações de alcance. A ausência de diagnósticos não garante ausência de bugs. O Makefile atual não usa `--error-exitcode`; portanto, a leitura do relatório é essencial, mesmo quando o comando termina normalmente. A opção `--error-exitcode=1` pode ser avaliada para automatizar a detecção de diagnósticos, observando que recomendações de estilo também podem causar retorno não zero. A validação final em Linux permanece necessária.
+O relatório não apresenta erros nem warnings, mas contém sugestões de qualidade e limitações de alcance. A ausência de diagnósticos não garante ausência de bugs. O Makefile atual não usa `--error-exitcode`; portanto, a leitura do relatório é essencial, mesmo quando o comando termina normalmente. A opção `--error-exitcode=1` pode ser avaliada para automatizar a detecção de diagnósticos, observando que recomendações de estilo também podem causar retorno não zero. A validação complementar em Linux foi concluída em 02/12/2026.
 
 **Fontes:** [cppcheck_bruto.txt](cppcheck_bruto.txt), Makefile da V3 e [Especificação do trabalho prático](https://lambdageo-edu.github.io/book-estrutura-de-dados/laboratorios/02_trabalho_pratico_ordenacao/), seções 5.1 e 7.2. Redação com apoio de IA, a revisar pela dupla.
+
+## 5. Validação complementar — Linux
+
+O [relatório Linux](linux/cppcheck_bruto.txt) contém 9/9 arquivos analisados, sem diagnósticos de erro, warning, estilo ou informação. As 19 recomendações de estilo e 5 informações do Windows permanecem documentadas. Diferenças entre versões/configurações podem explicar o resultado, mas a causa não foi confirmada. Consulte [validação complementar](validacao-linux.md).

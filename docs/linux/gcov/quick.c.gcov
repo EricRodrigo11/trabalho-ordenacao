@@ -1,0 +1,59 @@
+        -:    0:Source:src/avancados/quick.c
+        -:    1:/*
+        -:    2:    Aluno(a): [COLOQUE SEU NOME]
+        -:    3:    Disciplina: [NOME DA DISCIPLINA]
+        -:    4:    Professor(a): [NOME DO PROFESSOR]
+        -:    5:    Algoritmo: QUICK SORT
+        -:    6:*/
+        -:    7:
+        -:    8:#include "../algoritmos.h"
+        -:    9:
+        -:   10:/* Usa o elemento do meio como pivo, passa os menores para a esquerda
+        -:   11:   e os maiores para a direita, e depois ordena cada lado.
+        -:   12:   Caso medio O(n log n), pior caso O(n^2) quando o pivo e ruim. */
+    14610:   13:static void quick_recursivo(int v[], int esq, int dir, Metricas *m) {
+    14610:   14:    int i = esq;
+    14610:   15:    int j = dir;
+    14610:   16:    int pivo = v[(esq + dir) / 2];
+        -:   17:
+    80634:   18:    while (i <= j) {
+        -:   19:        /* procura pela esquerda um elemento que nao seja menor que o pivo */
+    51414:   20:        m->comparacoes++;
+   141150:   21:        while (v[i] < pivo) {
+    89736:   22:            i++;
+    89736:   23:            m->comparacoes++;
+        -:   24:        }
+        -:   25:
+        -:   26:        /* procura pela direita um elemento que nao seja maior que o pivo */
+    51414:   27:        m->comparacoes++;
+   160543:   28:        while (v[j] > pivo) {
+   109129:   29:            j--;
+   109129:   30:            m->comparacoes++;
+        -:   31:        }
+        -:   32:
+    51414:   33:        if (i <= j) {
+    50017:   34:            if (i < j) {
+    41225:   35:                int aux = v[i];
+    41225:   36:                v[i] = v[j];
+    41225:   37:                v[j] = aux;
+    41225:   38:                m->trocas++;
+        -:   39:            }
+    50017:   40:            i++;
+    50017:   41:            j--;
+        -:   42:        }
+        -:   43:    }
+        -:   44:
+    14610:   45:    if (esq < j) {
+     6363:   46:        quick_recursivo(v, esq, j, m);
+        -:   47:    }
+    14610:   48:    if (i < dir) {
+     8238:   49:        quick_recursivo(v, i, dir, m);
+        -:   50:    }
+    14610:   51:}
+        -:   52:
+       12:   53:void quickSort(int v[], int n, Metricas *m) {
+       12:   54:    if (n < 2) {
+        3:   55:        return;
+        -:   56:    }
+        9:   57:    quick_recursivo(v, 0, n - 1, m);
+        -:   58:}

@@ -33,6 +33,10 @@ Essas instruções são executadas apenas se `malloc` retornar `NULL`. Nenhum do
 
 ## Conclusão
 
-A meta de cobertura de linhas foi atingida. Isso não prova a ausência de defeitos nem cobertura de todos os ramos ou de todas as entradas. Os testes com `qsort` complementam a análise verificando o resultado esperado. A cobertura reportada é somente dos seis algoritmos, não de todo o projeto. Ainda se recomenda a validação final no ambiente Linux exigido pelo professor.
+A meta de cobertura de linhas foi atingida. Isso não prova a ausência de defeitos nem cobertura de todos os ramos ou de todas as entradas. Os testes com `qsort` complementam a análise verificando o resultado esperado. A cobertura reportada é somente dos seis algoritmos, não de todo o projeto. A validação complementar em Linux foi executada em 02/12/2026 e confirmou os mesmos percentuais.
 
 **Fontes:** arquivos de [gcov](gcov/), terminal do usuário e [Especificação do trabalho prático](https://lambdageo-edu.github.io/book-estrutura-de-dados/laboratorios/02_trabalho_pratico_ordenacao/), seções 5.2 e 7.2. Redação com apoio de IA, a revisar pela dupla.
+
+## Validação complementar — Linux
+
+O [resumo](linux/gcov/resumo.txt) confirma 98.48% (130/132), com os mesmos percentuais por algoritmo. As mesmas linhas 62 e 63 do [Merge Sort](linux/gcov/merge.c.gcov) não foram executadas. Consulte [validação complementar](validacao-linux.md).

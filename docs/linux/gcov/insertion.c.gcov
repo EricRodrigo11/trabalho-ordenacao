@@ -1,0 +1,33 @@
+        -:    0:Source:src/basicos/insertion.c
+        -:    1:/*
+        -:    2:    Aluno(a): [COLOQUE SEU NOME]
+        -:    3:    Disciplina: [NOME DA DISCIPLINA]
+        -:    4:    Professor(a): [NOME DO PROFESSOR]
+        -:    5:    Algoritmo: INSERTION SORT
+        -:    6:*/
+        -:    7:
+        -:    8:#include "../algoritmos.h"
+        -:    9:
+        -:   10:/* Pega cada elemento e coloca na posicao certa da parte ja ordenada.
+        -:   11:   Melhor caso O(n), pior caso O(n^2).
+        -:   12:   Aqui as trocas contam cada vez que um elemento anda para a direita. */
+       14:   13:void insertionSort(int v[], int n, Metricas *m) {
+    21027:   14:    for (int i = 1; i < n; i++) {
+    21013:   15:        int chave = v[i];
+    21013:   16:        int j = i - 1;
+        -:   17:
+        -:   18:        /* move para a direita os maiores que a chave */
+ 74873495:   19:        while (j >= 0) {
+ 74863277:   20:            m->comparacoes++;
+ 74863277:   21:            if (v[j] > chave) {
+ 74852482:   22:                v[j + 1] = v[j];
+ 74852482:   23:                m->trocas++;
+ 74852482:   24:                j--;
+        -:   25:            } else {
+    10795:   26:                break;
+        -:   27:            }
+        -:   28:        }
+        -:   29:
+    21013:   30:        v[j + 1] = chave;
+        -:   31:    }
+       14:   32:}
