@@ -59,3 +59,16 @@ dkms.conf
 *.gcov
 gmon.out
 *.exe
+# Executaveis do projeto no Linux
+/sort_main
+/sort_main_pg
+/benchmark
+/test_basic
+
+# Arquivos temporarios de cobertura
+/cov/
+
+# Preservar evidencias obrigatorias de cobertura
+!docs/gcov/
+!docs/gcov/*.gcov
+!docs/gcov/resumo.txt
