@@ -8,7 +8,7 @@
 - **Avaliação:** Terceira Unidade
 - **Organização da dupla:** Formato ideal (equilibrado) — opção 1, porém apenas 1 vai aparecer no vídeo e o outro vai cuidar do roteiro e edicao
 - **Repositório:** https://github.com/EricRodrigo11/trabalho-ordenacao
-- **Vídeo:** [INSERIR LINK APÓS A PUBLICAÇÃO]
+- **Vídeo:** https://drive.google.com/file/d/1tUkFZVhMid6mZqeZ70kxmq51X9fyinFZ/view?usp=sharing
 
 ## 2. Objetivo
 
